@@ -6,8 +6,8 @@ use App\Enum\BookStatus;
 use App\Repository\BookRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
-use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: BookRepository::class)]
 class Book
@@ -17,21 +17,32 @@ class Book
     #[ORM\Column]
     private ?int $id = null;
 
+    #[Assert\NotBlank]
     #[ORM\Column(length: 255)]
     private ?string $title = null;
 
+    #[Assert\NotBlank]
+    #[Assert\Isbn(type: 'isbn13')]
     #[ORM\Column(length: 255)]
     private ?string $isbn = null;
 
+    #[Assert\NotBlank]
+    #[Assert\Url]
     #[ORM\Column(length: 255)]
     private ?string $cover = null;
 
+    #[Assert\NotBlank]
+    #[Assert\LessThan('today')]
     #[ORM\Column]
     private ?\DateTimeImmutable $editedAt = null;
 
+    #[Assert\NotBlank]
+    #[Assert\Length(min: 200, max: 1000)]
     #[ORM\Column(length: 1000)]
     private ?string $plot = null;
 
+    #[Assert\NotBlank]
+    #[Assert\Positive]
     #[ORM\Column]
     private ?int $pageNumber = null;
 
